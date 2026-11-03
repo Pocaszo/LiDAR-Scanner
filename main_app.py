@@ -22,7 +22,7 @@ API_MONITOR = config.config["api"]["monitor"]
 
 ZONES = []
 for z in config.config["zones"]:
-    ZONES.append((z["min_radius_mm"], z["max_radius_mm"], z["min_angle_deg"], z["max_angle_deg"], z["color"]))
+    ZONES.append((z["min_radius_mm"], z["max_radius_mm"], z["min_angle_deg"], z["max_angle_deg"]))
 
 POINT_COUNT = int(config.config["debounce"]["point_count"]) 
 
@@ -51,7 +51,7 @@ def chunk_receiver():
 # -------------------------
 # เริ่ม listener thread
 # -------------------------
-listener_thread = threading.Thread(target=tcp_interface.client_listener, args=(tcp_interface.server_sock,), daemon=True)
+listener_thread = threading.Thread(target=tcp_interface.lane_listener, args=(tcp_interface.server_sock,), daemon=True)
 listener_thread.start()
 
 # -------------------------

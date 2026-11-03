@@ -39,7 +39,7 @@ class TCPSocketInterface:
     # -------------------------
     # Thread สำหรับรับข้อมูล
     # -------------------------
-    def client_listener(self, sock: socket.socket):
+    def lane_listener(self, sock: socket.socket):
         while True:
             try:
                 data = sock.recv(4096)
@@ -111,6 +111,7 @@ class TCPSocketInterface:
                     },
                     "data": {"status": 1}
                 }
+
                 message_bytes = json.dumps(message_status, separators=(",", ":")).encode("utf-8")
                 crc_val = self.crc16_lookup(message_bytes)
                 crc_str = f"{crc_val:04X}".encode("utf-8")
@@ -126,7 +127,7 @@ class TCPSocketInterface:
         except Exception as e:
             print("[SERVER] handle_message error:", e)
 
-    
+
 # =================== Helper Functions ===================
     def process_buffer(self, buffer: bytes):
         start_idx = buffer.rfind(b"\x02\x02\x02\x02")
