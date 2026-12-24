@@ -9,7 +9,7 @@
     "start_message_hex": "020202020000001173454e204c4d447363616e64617461200133"
   },
   "api": {
-    "monitor": "Enable"
+    "monitor": "Disable"
   },
   "radar": {
     "num_points": 360,

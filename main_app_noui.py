@@ -3,7 +3,7 @@ import time
 import socket
 
 from apps.config.config_loader import config
-from apps.interface.tcp_socket import TCPSocketInterface
+from apps.interface.tcp_socket_noui import TCPSocketInterface
 from apps.utils.vd_crc import crc16_lookup
 from apps.GUI.scanner_no_ui import LiDARScannerUI
 
